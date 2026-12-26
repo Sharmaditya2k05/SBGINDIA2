@@ -1,2 +1,0 @@
-import{P as e}from"./vendor-DFtipmzF.js";import{H as t,P as n,n as r}from"./shell--7nxG42z.js";import{t as i}from"./PageHeader-DporUz8l.js";var a=e();function o(){return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsx)(r,{title:`Page not found`,noindex:!0,path:`/admin`}),(0,a.jsx)(i,{title:`Page not found`,description:`There is no back-office page at this address.`,actions:(0,a.jsx)(t,{to:`/admin`,className:n({variant:`primary`}),children:`Back to the dashboard`})})]})}export{o as Component};
-//# sourceMappingURL=not-found-CqbWQDYx.js.map

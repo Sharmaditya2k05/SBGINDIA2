@@ -1,2 +1,0 @@
-import{P as e,m as t,o as n}from"./vendor-DFtipmzF.js";import{t as r}from"./legacy-paths-Dw98CuPV.js";import{n as i}from"./legacy-redirects-CBG5KvLI.js";var a=e();function o(){let{pathname:e,search:o,hash:s}=t(),c=i(e),l=r(c)??c;return(0,a.jsx)(n,{to:`${l}${o}${s}`,replace:!0})}export{o as Component};
-//# sourceMappingURL=hindi-moved-BQe3RNhF.js.map

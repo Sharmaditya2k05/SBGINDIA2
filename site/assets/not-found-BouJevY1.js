@@ -1,2 +1,0 @@
-import{P as e,m as t,o as n}from"./vendor-DFtipmzF.js";import{t as r}from"./NotFoundContent-DjhWqdne.js";import{t as i}from"./legacy-paths-Dw98CuPV.js";var a=e();function o(){let{pathname:e,search:o,hash:s}=t(),c=i(e);return c?(0,a.jsx)(n,{to:{pathname:c,search:o,hash:s},replace:!0}):(0,a.jsx)(r,{})}export{o as Component};
-//# sourceMappingURL=not-found-BouJevY1.js.map

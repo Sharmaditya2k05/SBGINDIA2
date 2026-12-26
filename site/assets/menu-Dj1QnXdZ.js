@@ -1,2 +1,0 @@
-import{A as e}from"./shell--7nxG42z.js";var t={name:`layout-dashboard`,size:24,node:[[`rect`,{width:`7`,height:`9`,x:`3`,y:`3`,rx:`1`,key:`10lvy0`}],[`rect`,{width:`7`,height:`5`,x:`14`,y:`3`,rx:`1`,key:`16une8`}],[`rect`,{width:`7`,height:`9`,x:`14`,y:`12`,rx:`1`,key:`1hutg5`}],[`rect`,{width:`7`,height:`5`,x:`3`,y:`16`,rx:`1`,key:`ldoo1y`}]]};t.node;var n=e(t),r={signedInAs:`Signed in as`,admin:`Admin dashboard`,signOut:`Sign out`,signingOut:`Signing out…`,signIn:`Sign in`};export{n,r as t};
-//# sourceMappingURL=menu-Dj1QnXdZ.js.map

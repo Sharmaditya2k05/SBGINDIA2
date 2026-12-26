@@ -1,2 +1,0 @@
-import{P as e}from"./vendor-DFtipmzF.js";import{C as t,p as n}from"./shell--7nxG42z.js";import{t as r}from"./MapFrame-DgNmjo0x.js";var i=e();function a(){let{mapEmbedUrl:e,address:a}=t();return(0,i.jsx)(r,{variant:`footer`,embedUrl:n(e),address:a})}export{a as default};
-//# sourceMappingURL=FooterMap-DK21fJcc.js.map

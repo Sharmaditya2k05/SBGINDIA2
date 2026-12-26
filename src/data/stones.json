@@ -1,0 +1,1693 @@
+[
+ {
+  "slug": "black-markino-granite-slab",
+  "sku": "EM-07",
+  "name": "Black Markino",
+  "desc": "Deep black granite with small white and silver flecks. A bold, polished look that stands out.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "black",
+   "label": "Black",
+   "hex": "#111214"
+  },
+  "finishes": [
+   "Polished",
+   "Honed"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   18,
+   20,
+   30
+  ],
+  "featured": true,
+  "cover": {
+   "src": "/m/aa8159bb-960.webp",
+   "alt": "Black Markino granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#494748",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/1f0416c8-230.webp",
+   "alt": "Close view of Black Markino granite",
+   "kind": "MACRO",
+   "color": "#4a4848",
+   "w": 230,
+   "h": 230
+  },
+  "gallery": [
+   {
+    "src": "/m/aa8159bb-960.webp",
+    "alt": "Black Markino granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#494748",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/c9e0cc95-1024.webp",
+    "alt": "Full view of the Black Markino granite slab",
+    "kind": "GALLERY",
+    "color": "#797570",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/3855ad03-720.webp",
+    "alt": "Black Markino granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#4c4a4a",
+    "w": 720,
+    "h": 480
+   },
+   {
+    "src": "/m/c456023e-1024.webp",
+    "alt": "Black Markino granite, another slab",
+    "kind": "GALLERY",
+    "color": "#77736b",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "src": "/m/1f0416c8-230.webp",
+    "alt": "Close view of Black Markino granite",
+    "kind": "MACRO",
+    "color": "#4a4848",
+    "w": 230,
+    "h": 230
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2720.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.12,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 215.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 17.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.5,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "chima-pink-granite-slab",
+  "sku": "EM-11",
+  "name": "Chima Pink",
+  "desc": "Soft pink granite with white and dark speckle. A gentle, warm look with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "pink",
+   "label": "Pink",
+   "hex": "#B98A86"
+  },
+  "finishes": [
+   "Polished",
+   "Flamed"
+  ],
+  "uses": [
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "landscaping",
+    "label": "Landscaping"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   18,
+   20
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/b5be7c93-960.webp",
+   "alt": "Chima Pink granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#91877c",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/6a0bec9b-349.webp",
+   "alt": "Close view of Chima Pink granite",
+   "kind": "MACRO",
+   "color": "#90857a",
+   "w": 349,
+   "h": 349
+  },
+  "gallery": [
+   {
+    "src": "/m/b5be7c93-960.webp",
+    "alt": "Chima Pink granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#91877c",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/54a22335-1024.webp",
+    "alt": "Full view of the Chima Pink granite slab",
+    "kind": "GALLERY",
+    "color": "#858078",
+    "w": 1280,
+    "h": 720
+   },
+   {
+    "src": "/m/5b4ba608-720.webp",
+    "alt": "Chima Pink granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#92887d",
+    "w": 720,
+    "h": 481
+   },
+   {
+    "src": "/m/6a0bec9b-349.webp",
+    "alt": "Close view of Chima Pink granite",
+    "kind": "MACRO",
+    "color": "#90857a",
+    "w": 349,
+    "h": 349
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2630.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.3,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 160.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 12.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.1,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "coffee-brown-granite-paving-stone",
+  "sku": "EM-10",
+  "name": "Coffee Brown",
+  "desc": "Even brown granite with fine black speckle. A warm, steady colour for floors, walls and outdoor spaces.",
+  "long": null,
+  "category": {
+   "slug": "landscape-stone",
+   "name": "Landscape stone"
+  },
+  "color": {
+   "slug": "brown",
+   "label": "Brown",
+   "hex": "#6B4A32"
+  },
+  "finishes": [
+   "Polished",
+   "Flamed",
+   "Brushed"
+  ],
+  "uses": [
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "landscaping",
+    "label": "Landscaping"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/eb62c166-960.webp",
+   "alt": "Coffee Brown granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#7b655a",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/a3d411c3-300.webp",
+   "alt": "Close view of Coffee Brown granite",
+   "kind": "MACRO",
+   "color": "#7b6559",
+   "w": 300,
+   "h": 300
+  },
+  "gallery": [
+   {
+    "src": "/m/eb62c166-960.webp",
+    "alt": "Coffee Brown granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#7b655a",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/4517cbfb-1024.webp",
+    "alt": "Full view of the Coffee Brown granite slab",
+    "kind": "GALLERY",
+    "color": "#83756c",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/d4b8e7c5-720.webp",
+    "alt": "Coffee Brown granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#7d675b",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/a3d411c3-300.webp",
+    "alt": "Close view of Coffee Brown granite",
+    "kind": "MACRO",
+    "color": "#7b6559",
+    "w": 300,
+    "h": 300
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2620.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.28,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 155.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 12.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.0,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "crystal-green-granite-slab",
+  "sku": "EM-02",
+  "name": "Crystal Green",
+  "desc": "Pale grey-white granite with small dark and brown specks. A calm, soft look with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "grey",
+   "label": "Grey",
+   "hex": "#8A8D92"
+  },
+  "finishes": [
+   "Polished"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/7e6b9e30-960.webp",
+   "alt": "Crystal Green granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#aaaba9",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/ebd32f2d-200.webp",
+   "alt": "Close view of Crystal Green granite",
+   "kind": "MACRO",
+   "color": "#a9aaa9",
+   "w": 200,
+   "h": 200
+  },
+  "gallery": [
+   {
+    "src": "/m/7e6b9e30-960.webp",
+    "alt": "Crystal Green granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#aaaba9",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/406a6622-1024.webp",
+    "alt": "Full view of the Crystal Green granite slab",
+    "kind": "GALLERY",
+    "color": "#878580",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/f9430787-720.webp",
+    "alt": "Crystal Green granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#a9aaa9",
+    "w": 720,
+    "h": 480
+   },
+   {
+    "src": "/m/ebd32f2d-200.webp",
+    "alt": "Close view of Crystal Green granite",
+    "kind": "MACRO",
+    "color": "#a9aaa9",
+    "w": 200,
+    "h": 200
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2780.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.14,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 210.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 16.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.6,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "imperial-red-granite-slab",
+  "sku": "EM-13",
+  "name": "Imperial Red",
+  "desc": "Bright red granite with fine dark grains. A bold, polished colour that makes a statement.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "red",
+   "label": "Red",
+   "hex": "#7A1E1E"
+  },
+  "finishes": [
+   "Polished"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": true,
+  "cover": {
+   "src": "/m/b16e248a-960.webp",
+   "alt": "Imperial Red granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#783123",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/3f227b38-349.webp",
+   "alt": "Close view of Imperial Red granite",
+   "kind": "MACRO",
+   "color": "#6f2b1d",
+   "w": 349,
+   "h": 349
+  },
+  "gallery": [
+   {
+    "src": "/m/b16e248a-960.webp",
+    "alt": "Imperial Red granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#783123",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/a42198a4-1024.webp",
+    "alt": "Full view of the Imperial Red granite slab",
+    "kind": "GALLERY",
+    "color": "#915c4f",
+    "w": 1280,
+    "h": 720
+   },
+   {
+    "src": "/m/f172558b-720.webp",
+    "alt": "Imperial Red granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#722b1e",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/3f227b38-349.webp",
+    "alt": "Close view of Imperial Red granite",
+    "kind": "MACRO",
+    "color": "#6f2b1d",
+    "w": 349,
+    "h": 349
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2700.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.18,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 205.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 15.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.4,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "jhansi-red-granite-slab",
+  "sku": "EM-14",
+  "name": "Jhansi Red",
+  "desc": "Orange-red granite with fine dark speckle. A warm, glowing colour with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "red",
+   "label": "Red",
+   "hex": "#7A1E1E"
+  },
+  "finishes": [
+   "Polished"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": true,
+  "cover": {
+   "src": "/m/90f0529f-960.webp",
+   "alt": "Jhansi Red granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#ab472e",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/38429925-360.webp",
+   "alt": "Close view of Jhansi Red granite",
+   "kind": "MACRO",
+   "color": "#a54228",
+   "w": 360,
+   "h": 360
+  },
+  "gallery": [
+   {
+    "src": "/m/90f0529f-960.webp",
+    "alt": "Jhansi Red granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#ab472e",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/b71d26e0-1024.webp",
+    "alt": "Full view of the Jhansi Red granite slab",
+    "kind": "GALLERY",
+    "color": "#b5604b",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/cf5b3d96-720.webp",
+    "alt": "Jhansi Red granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#a64228",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/38429925-360.webp",
+    "alt": "Close view of Jhansi Red granite",
+    "kind": "MACRO",
+    "color": "#a54228",
+    "w": 360,
+    "h": 360
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2750.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.13,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 220.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 17.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.6,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "majestic-black-granite-countertop",
+  "sku": "EM-03",
+  "name": "Majestic Black",
+  "desc": "Grey granite with fine black and white speckle all over. An even, strong look with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "countertops",
+   "name": "Countertops"
+  },
+  "color": {
+   "slug": "grey",
+   "label": "Grey",
+   "hex": "#8A8D92"
+  },
+  "finishes": [
+   "Polished"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/9b8ec682-960.webp",
+   "alt": "Majestic Black granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#848582",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/2ae0df31-349.webp",
+   "alt": "Close view of Majestic Black granite",
+   "kind": "MACRO",
+   "color": "#898987",
+   "w": 349,
+   "h": 349
+  },
+  "gallery": [
+   {
+    "src": "/m/9b8ec682-960.webp",
+    "alt": "Majestic Black granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#848582",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/1202d316-1024.webp",
+    "alt": "Full view of the Majestic Black granite slab",
+    "kind": "GALLERY",
+    "color": "#8e8c86",
+    "w": 1280,
+    "h": 720
+   },
+   {
+    "src": "/m/8b7223bd-720.webp",
+    "alt": "Majestic Black granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#898987",
+    "w": 720,
+    "h": 481
+   },
+   {
+    "src": "/m/67e7fb8b-1024.webp",
+    "alt": "Majestic Black granite, another slab",
+    "kind": "GALLERY",
+    "color": "#817f79",
+    "w": 1280,
+    "h": 720
+   },
+   {
+    "src": "/m/2ae0df31-349.webp",
+    "alt": "Close view of Majestic Black granite",
+    "kind": "MACRO",
+    "color": "#898987",
+    "w": 349,
+    "h": 349
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2670.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.2,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 185.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 14.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.3,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "multicolor-red-granite-slab",
+  "sku": "EM-12",
+  "name": "Multicolor Red",
+  "desc": "Dark red granite with brown, pink and black grains. A rich, many-toned look with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "red",
+   "label": "Red",
+   "hex": "#7A1E1E"
+  },
+  "finishes": [
+   "Polished"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/e2256630-960.webp",
+   "alt": "Multicolor Red granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#6c5557",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/4fa82630-255.webp",
+   "alt": "Close view of Multicolor Red granite",
+   "kind": "MACRO",
+   "color": "#685254",
+   "w": 255,
+   "h": 255
+  },
+  "gallery": [
+   {
+    "src": "/m/e2256630-960.webp",
+    "alt": "Multicolor Red granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#6c5557",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/712a9d14-1024.webp",
+    "alt": "Full view of the Multicolor Red granite slab",
+    "kind": "GALLERY",
+    "color": "#827272",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/d8195207-720.webp",
+    "alt": "Multicolor Red granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#735a5c",
+    "w": 720,
+    "h": 480
+   },
+   {
+    "src": "/m/4fa82630-255.webp",
+    "alt": "Close view of Multicolor Red granite",
+    "kind": "MACRO",
+    "color": "#685254",
+    "w": 255,
+    "h": 255
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2700.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.16,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 195.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 15.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.4,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "p-white-granite-slab",
+  "sku": "EM-01",
+  "name": "P White",
+  "desc": "White and light grey granite with big white crystals and bold black speckle. A bright, polished look for kitchens, floors and stairs.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "white",
+   "label": "White",
+   "hex": "#E9E2D3"
+  },
+  "finishes": [
+   "Polished",
+   "Honed"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "staircases",
+    "label": "Staircases"
+   }
+  ],
+  "thickness": [
+   18,
+   20
+  ],
+  "featured": true,
+  "cover": {
+   "src": "/m/35ad1ddc-960.webp",
+   "alt": "P White granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#8f9191",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/faae372c-372.webp",
+   "alt": "Close view of P White granite",
+   "kind": "MACRO",
+   "color": "#757877",
+   "w": 372,
+   "h": 372
+  },
+  "gallery": [
+   {
+    "src": "/m/35ad1ddc-960.webp",
+    "alt": "P White granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#8f9191",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/bd45ba8f-1024.webp",
+    "alt": "Full view of the P White granite slab",
+    "kind": "GALLERY",
+    "color": "#828382",
+    "w": 1280,
+    "h": 720
+   },
+   {
+    "src": "/m/972017aa-720.webp",
+    "alt": "P White granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#8d8e8f",
+    "w": 720,
+    "h": 480
+   },
+   {
+    "src": "/m/faae372c-372.webp",
+    "alt": "Close view of P White granite",
+    "kind": "MACRO",
+    "color": "#757877",
+    "w": 372,
+    "h": 372
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2650.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.2,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 180.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 14.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.3,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "silver-pearl-granite-countertop",
+  "sku": "EM-08",
+  "name": "Silver Pearl",
+  "desc": "Black granite with silver-grey patches that catch the light. A rich, polished look.",
+  "long": null,
+  "category": {
+   "slug": "countertops",
+   "name": "Countertops"
+  },
+  "color": {
+   "slug": "black",
+   "label": "Black",
+   "hex": "#111214"
+  },
+  "finishes": [
+   "Polished",
+   "Honed",
+   "Leathered"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/007fd9ee-960.webp",
+   "alt": "Silver Pearl granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#373d47",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/25d6ba0c-330.webp",
+   "alt": "Close view of Silver Pearl granite",
+   "kind": "MACRO",
+   "color": "#323941",
+   "w": 330,
+   "h": 330
+  },
+  "gallery": [
+   {
+    "src": "/m/007fd9ee-960.webp",
+    "alt": "Silver Pearl granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#373d47",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/5cc8246e-1024.webp",
+    "alt": "Full view of the Silver Pearl granite slab",
+    "kind": "GALLERY",
+    "color": "#4f5358",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/16160ef0-720.webp",
+    "alt": "Silver Pearl granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#2f363f",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/25d6ba0c-330.webp",
+    "alt": "Close view of Silver Pearl granite",
+    "kind": "MACRO",
+    "color": "#323941",
+    "w": 330,
+    "h": 330
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2980.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.1,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 240.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 19.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.8,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "smoke-black-granite-countertop",
+  "sku": "EM-06",
+  "name": "Smoke Black",
+  "desc": "Dark blue-grey granite with fine black wavy lines. A deep, rich colour with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "countertops",
+   "name": "Countertops"
+  },
+  "color": {
+   "slug": "grey",
+   "label": "Grey",
+   "hex": "#8A8D92"
+  },
+  "finishes": [
+   "Polished"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   20,
+   30
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/95edc0df-960.webp",
+   "alt": "Smoke Black granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#5b5b5c",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/0a3f951c-300.webp",
+   "alt": "Close view of Smoke Black granite",
+   "kind": "MACRO",
+   "color": "#5d5d5e",
+   "w": 300,
+   "h": 300
+  },
+  "gallery": [
+   {
+    "src": "/m/95edc0df-960.webp",
+    "alt": "Smoke Black granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#5b5b5c",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/dd60caca-1024.webp",
+    "alt": "Full view of the Smoke Black granite slab",
+    "kind": "GALLERY",
+    "color": "#73716b",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/4aca643d-720.webp",
+    "alt": "Smoke Black granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#5a5a5b",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/0a3f951c-300.webp",
+    "alt": "Close view of Smoke Black granite",
+    "kind": "MACRO",
+    "color": "#5d5d5e",
+    "w": 300,
+    "h": 300
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2660.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.18,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 190.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 15.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.4,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "smoke-grey-granite-tiles",
+  "sku": "EM-05",
+  "name": "Smoke Grey",
+  "desc": "Dark grey granite with soft, lighter streaks that drift like smoke. A deep, polished look.",
+  "long": null,
+  "category": {
+   "slug": "cut-to-size",
+   "name": "Cut-to-size tiles"
+  },
+  "color": {
+   "slug": "grey",
+   "label": "Grey",
+   "hex": "#8A8D92"
+  },
+  "finishes": [
+   "Polished",
+   "Honed"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "staircases",
+    "label": "Staircases"
+   }
+  ],
+  "thickness": [
+   18,
+   20
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/be44125b-960.webp",
+   "alt": "Smoke Grey granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#383a3e",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/997ed013-300.webp",
+   "alt": "Close view of Smoke Grey granite",
+   "kind": "MACRO",
+   "color": "#46484b",
+   "w": 300,
+   "h": 300
+  },
+  "gallery": [
+   {
+    "src": "/m/be44125b-960.webp",
+    "alt": "Smoke Grey granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#383a3e",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/4c802a3d-1024.webp",
+    "alt": "Full view of the Smoke Grey granite slab",
+    "kind": "GALLERY",
+    "color": "#616667",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/1aad8c5b-720.webp",
+    "alt": "Smoke Grey granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#3e4043",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/997ed013-300.webp",
+    "alt": "Close view of Smoke Grey granite",
+    "kind": "MACRO",
+    "color": "#46484b",
+    "w": 300,
+    "h": 300
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2660.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.22,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 175.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 13.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.2,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "steel-grey-granite-tiles",
+  "sku": "EM-04",
+  "name": "Steel Grey",
+  "desc": "Dark grey granite with small silver-white streaks. A strong, cool look for floors, stairs and walls.",
+  "long": null,
+  "category": {
+   "slug": "cut-to-size",
+   "name": "Cut-to-size tiles"
+  },
+  "color": {
+   "slug": "grey",
+   "label": "Grey",
+   "hex": "#8A8D92"
+  },
+  "finishes": [
+   "Polished",
+   "Honed",
+   "Flamed"
+  ],
+  "uses": [
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "landscaping",
+    "label": "Landscaping"
+   },
+   {
+    "slug": "staircases",
+    "label": "Staircases"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   18,
+   20,
+   25,
+   30
+  ],
+  "featured": false,
+  "cover": {
+   "src": "/m/165b253b-960.webp",
+   "alt": "Steel Grey granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#5e5d5a",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/b8aa45d6-380.webp",
+   "alt": "Close view of Steel Grey granite",
+   "kind": "MACRO",
+   "color": "#5f5e59",
+   "w": 380,
+   "h": 380
+  },
+  "gallery": [
+   {
+    "src": "/m/165b253b-960.webp",
+    "alt": "Steel Grey granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#5e5d5a",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/6e57f37d-1024.webp",
+    "alt": "Full view of the Steel Grey granite slab",
+    "kind": "GALLERY",
+    "color": "#706e68",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/f688d4df-720.webp",
+    "alt": "Steel Grey granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#61605c",
+    "w": 720,
+    "h": 479
+   },
+   {
+    "src": "/m/b8aa45d6-380.webp",
+    "alt": "Close view of Steel Grey granite",
+    "kind": "MACRO",
+    "color": "#5f5e59",
+    "w": 380,
+    "h": 380
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2640.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.25,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 170.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 13.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.2,
+    "unit": null
+   }
+  ]
+ },
+ {
+  "slug": "tan-brown-granite-slab",
+  "sku": "EM-09",
+  "name": "Tan Brown",
+  "desc": "Dark granite with tan and pink-brown crystals. A warm, rich look with a polished shine.",
+  "long": null,
+  "category": {
+   "slug": "granite-slabs",
+   "name": "Granite slabs"
+  },
+  "color": {
+   "slug": "brown",
+   "label": "Brown",
+   "hex": "#6B4A32"
+  },
+  "finishes": [
+   "Polished",
+   "Flamed",
+   "Leathered"
+  ],
+  "uses": [
+   {
+    "slug": "kitchen",
+    "label": "Kitchen countertops"
+   },
+   {
+    "slug": "flooring",
+    "label": "Flooring"
+   },
+   {
+    "slug": "landscaping",
+    "label": "Landscaping"
+   },
+   {
+    "slug": "cladding",
+    "label": "Wall cladding"
+   }
+  ],
+  "thickness": [
+   18,
+   20,
+   30
+  ],
+  "featured": true,
+  "cover": {
+   "src": "/m/684f9fc9-960.webp",
+   "alt": "Tan Brown granite slab, polished",
+   "kind": "GALLERY",
+   "color": "#605f5e",
+   "w": 960,
+   "h": 640
+  },
+  "macro": {
+   "src": "/m/9062f303-320.webp",
+   "alt": "Close view of Tan Brown granite",
+   "kind": "MACRO",
+   "color": "#5d5c5b",
+   "w": 320,
+   "h": 320
+  },
+  "gallery": [
+   {
+    "src": "/m/684f9fc9-960.webp",
+    "alt": "Tan Brown granite slab, polished",
+    "kind": "GALLERY",
+    "color": "#605f5e",
+    "w": 960,
+    "h": 640
+   },
+   {
+    "src": "/m/09c3e1d6-1024.webp",
+    "alt": "Full view of the Tan Brown granite slab",
+    "kind": "GALLERY",
+    "color": "#787772",
+    "w": 1100,
+    "h": 619
+   },
+   {
+    "src": "/m/f3daa396-720.webp",
+    "alt": "Tan Brown granite surface, polished",
+    "kind": "GALLERY",
+    "color": "#5f5f5f",
+    "w": 720,
+    "h": 481
+   },
+   {
+    "src": "/m/9062f303-320.webp",
+    "alt": "Close view of Tan Brown granite",
+    "kind": "MACRO",
+    "color": "#5d5c5b",
+    "w": 320,
+    "h": 320
+   }
+  ],
+  "specs": [
+   {
+    "key": "density",
+    "label": "Density",
+    "value": 2690.0,
+    "unit": "kg/m³"
+   },
+   {
+    "key": "water-absorption",
+    "label": "Water absorption",
+    "value": 0.15,
+    "unit": "%"
+   },
+   {
+    "key": "compressive-strength",
+    "label": "Compressive strength",
+    "value": 200.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "flexural-strength",
+    "label": "Flexural strength",
+    "value": 16.0,
+    "unit": "MPa"
+   },
+   {
+    "key": "mohs-hardness",
+    "label": "Mohs hardness",
+    "value": 6.4,
+    "unit": null
+   }
+  ]
+ }
+]

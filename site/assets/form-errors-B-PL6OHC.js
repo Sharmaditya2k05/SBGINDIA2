@@ -1,2 +1,0 @@
-import{Tt as e}from"./shell--7nxG42z.js";function t(t){let n={fields:{},form:null};if(!e(t))return n.form=t instanceof Error?t.message:`Something went wrong. Please try again.`,n;for(let e of t.issues)e.path===``?n.form??=e.message:n.fields[e.path]??=e.message;return t.issues.length===0&&(n.form=t.message),n}function n(e,n){let r=t(n);for(let[t,n]of Object.entries(r.fields))e(t,{type:`server`,message:n});return r.form!==null&&e(`root.server`,{type:`server`,message:r.form}),r}export{t as n,n as t};
-//# sourceMappingURL=form-errors-B-PL6OHC.js.map

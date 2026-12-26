@@ -1,2 +1,0 @@
-import{A as e}from"./shell--7nxG42z.js";var t={name:`chevrons-left-right`,size:24,node:[[`path`,{d:`m9 7-5 5 5 5`,key:`j5w590`}],[`path`,{d:`m15 7 5 5-5 5`,key:`1bl6da`}]]};t.node;var n=e(t);export{n as t};
-//# sourceMappingURL=chevrons-left-right-CRn5TYCm.js.map

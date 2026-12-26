@@ -1,20 +1,27 @@
-# SBG India website – front-end export
+# Shree Balaji Granites – new website
 
-Exported from the public site https://sbgindia.com on 2026-12-26, for demo use.
+React + TypeScript + Vite build of the redesigned site.
 
-- `site/` – the site as served: pages, compiled JS/CSS, images, video and fonts.
-- `web/src/` – original React/TypeScript source, recovered from the site's published source maps.
-- `packages/shared/src/` – shared schemas, constants and helpers, recovered the same way.
+## Run
 
-## Run the demo
+    npm install
+    npm run dev      # http://127.0.0.1:5183
+    npm run build    # production files in dist/
 
-    python -m http.server 8080 --directory site
+## Pages
 
-Then open http://localhost:8080
+Home, Stones, Stone detail, Compare, Visualizer, Upload your room, Where to use
+(+ one page per use), Gallery, Our factory, Contact, Legal disclaimer.
 
-## Not included
+## Content
 
-The API/back end, database, admin data, package.json and build config are not public,
-so they are not here. Features that call `/api` (enquiry form, login, admin) do not work
-in the demo, and `web/` does not build without adding a package.json and Vite config.
-Files used only for types, and some stylesheets, may be missing from the recovered source.
+- `src/data/stones.json` – the 14 stones, photos and indicative lab values, taken from sbgindia.com.
+- `src/data/site.json` – phone, WhatsApp number, email, address, map.
+- `src/data/uses.json` – FAQs per use. `src/data/legal.json` – legal disclaimer text.
+- `public/m/` – stone photos. `public/img/` – room, hero and factory media.
+
+## Notes
+
+- There is no back end. The enquiry form builds a message and opens WhatsApp or email.
+- Room previews are drawn illustrations textured with each stone's close-up photo.
+- Uploaded room photos never leave the visitor's device.

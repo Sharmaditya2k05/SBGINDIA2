@@ -1,2 +1,0 @@
-import{P as e}from"./vendor-DFtipmzF.js";import"./LoadErrorState-BhQOC6pv.js";var t=e();function n({length:e,max:n}){let r=n-e,i=r<0?`over`:r<=Math.max(5,Math.floor(n/10))?`low`:`ok`;return(0,t.jsx)(`span`,{className:`tax-counter`,"data-state":i,children:r<0?`${String(-r)} ${-r===1?`character`:`characters`} over the limit of ${String(n)}`:`${String(r)} ${r===1?`character`:`characters`} left`})}export{n as t};
-//# sourceMappingURL=CharCounter-Bw_NnGGt.js.map
