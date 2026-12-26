@@ -1,0 +1,2 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{F as t}from"./vendor-DFtipmzF.js";var n=e(t(),1),r=()=>()=>void 0;function i(){return(0,n.useSyncExternalStore)(r,()=>!0,()=>!1)}export{i as t};
+//# sourceMappingURL=useHydrated-BQFvj0MZ.js.map

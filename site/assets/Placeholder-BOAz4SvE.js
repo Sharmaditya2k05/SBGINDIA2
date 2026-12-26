@@ -1,0 +1,2 @@
+import{P as e}from"./vendor-DFtipmzF.js";import{F as t}from"./shell--7nxG42z.js";var n=e();function r({token:e,className:r}){return(0,n.jsx)(`span`,{className:t(`placeholder`,r),"data-placeholder":`true`,children:`{{${e}}}`})}export{r as t};
+//# sourceMappingURL=Placeholder-BOAz4SvE.js.map

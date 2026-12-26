@@ -1,0 +1,2 @@
+import{P as e,m as t,o as n,v as r}from"./vendor-DFtipmzF.js";var i=e();function a(){let{slug:e}=r(),{search:a,hash:o}=t(),s=e===void 0?``:`/${encodeURIComponent(e)}`;return(0,i.jsx)(n,{to:`/where-to-use${s}${a}${o}`,replace:!0})}export{a as Component};
+//# sourceMappingURL=applications-moved-C8jJoQO8.js.map

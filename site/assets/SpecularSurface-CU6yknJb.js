@@ -1,0 +1,2 @@
+import"./rolldown-runtime-hePW80VL.js";import{F as e,P as t}from"./vendor-DFtipmzF.js";import{F as n}from"./shell--7nxG42z.js";e();var r=t();function i({as:e,className:t,children:i,...a}){return(0,r.jsx)(e??`div`,{"data-specular":``,className:n(`specular`,t),...a,children:i})}export{i as t};
+//# sourceMappingURL=SpecularSurface-CU6yknJb.js.map

@@ -1,0 +1,2 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{F as t}from"./vendor-DFtipmzF.js";var n=e(t(),1);function r(e){let t=(0,n.useRef)(null);return{onOpenAutoFocus:()=>{let e=document.activeElement;t.current=e instanceof HTMLElement&&e!==document.body?e:null},onCloseAutoFocus:n=>{n.preventDefault();let r=t.current;t.current=null;for(let t of[r,e?.()])if(t?.isConnected&&(t.focus({preventScroll:!0}),document.activeElement===t))return}}}export{r as t};
+//# sourceMappingURL=useReturnFocus-1UeCoKe6.js.map

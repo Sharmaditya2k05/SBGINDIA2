@@ -1,0 +1,2 @@
+import{P as e,m as t,o as n}from"./vendor-DFtipmzF.js";var r=e();function i(){let{search:e}=t();return(0,r.jsx)(n,{to:`/admin${e}`,replace:!0})}export{i as Component};
+//# sourceMappingURL=login-vdFHLQ3P.js.map

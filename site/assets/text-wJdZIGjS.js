@@ -1,0 +1,2 @@
+import{Ft as e}from"./shell--7nxG42z.js";function t(t,n=e.slug.max){return t.normalize(`NFKD`).replace(/[̀-ͯ]/g,``).toLowerCase().replace(/&/g,` and `).replace(/[^a-z0-9]+/g,`-`).replace(/^-+|-+$/g,``).slice(0,n).replace(/-+$/g,``)}function n(e,t,n=`…`){return e.length<=t?e:`${e.slice(0,Math.max(0,t-n.length)).trimEnd()}${n}`}export{n,t};
+//# sourceMappingURL=text-wJdZIGjS.js.map

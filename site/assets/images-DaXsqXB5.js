@@ -1,0 +1,2 @@
+var e={kitchen:`/assets/kitchen-BDrON4hS.avif`,flooring:`/assets/flooring-BEEJ-DVP.avif`,staircases:`/assets/staircases-BwF541Xg.avif`,cladding:`/assets/cladding-dI48h5t2.avif`,landscaping:`/assets/landscaping-7L5rchJ-.avif`};export{e as t};
+//# sourceMappingURL=images-DaXsqXB5.js.map

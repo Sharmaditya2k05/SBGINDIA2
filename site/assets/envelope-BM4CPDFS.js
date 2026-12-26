@@ -1,0 +1,2 @@
+import{E as e,O as t,S as n}from"./common-CYcgNoPw.js";n({error:n({code:e(),message:e(),details:t().optional(),requestId:e().optional()})});function r(e){return e.issues.map(e=>({path:e.path.map(String).join(`.`),message:e.message}))}export{r as t};
+//# sourceMappingURL=envelope-BM4CPDFS.js.map

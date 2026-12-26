@@ -1,0 +1,2 @@
+import{P as e,m as t,o as n}from"./vendor-DFtipmzF.js";var r=e();function i(){let{hash:e}=t();return(0,r.jsx)(n,{to:`/legal-disclaimer${e}`,replace:!0})}export{i as Component};
+//# sourceMappingURL=legal-moved-DS0iIwPe.js.map

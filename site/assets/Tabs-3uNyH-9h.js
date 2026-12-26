@@ -1,0 +1,2 @@
+import{P as e}from"./vendor-DFtipmzF.js";import{F as t}from"./shell--7nxG42z.js";import{i as n,n as r,r as i,t as a}from"./dist-D08Xi3O6.js";var o=e();function s({className:e,...n}){return(0,o.jsx)(i,{className:t(`tabs`,e),...n})}function c({className:e,...n}){return(0,o.jsx)(r,{className:t(`tabs__list`,e),...n})}function l({className:e,...r}){return(0,o.jsx)(n,{className:t(`tabs__trigger`,e),...r})}function u({className:e,...n}){return(0,o.jsx)(a,{className:t(`tabs__content`,e),...n})}export{l as i,u as n,c as r,s as t};
+//# sourceMappingURL=Tabs-3uNyH-9h.js.map

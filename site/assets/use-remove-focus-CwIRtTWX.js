@@ -1,0 +1,2 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{F as t}from"./vendor-DFtipmzF.js";var n=e(t(),1);function r(e,t,r,i){let a=(0,n.useRef)(null);return(0,n.useLayoutEffect)(()=>{let n=a.current;if(n===null)return;a.current=null;let i=e.current?.querySelectorAll(r);(i&&i.length>0?i[Math.min(n,i.length-1)]:t.current)?.focus()},[i,e,t,r]),e=>{a.current=e}}export{r as t};
+//# sourceMappingURL=use-remove-focus-CwIRtTWX.js.map

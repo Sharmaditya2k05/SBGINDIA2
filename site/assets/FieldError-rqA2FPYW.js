@@ -1,0 +1,2 @@
+import{P as e}from"./vendor-DFtipmzF.js";import{F as t}from"./shell--7nxG42z.js";import{t as n}from"./circle-alert-BkhIa9QR.js";var r=e();function i({message:e,className:i,...a}){return e?(0,r.jsxs)(`p`,{role:`alert`,className:t(`field-error`,i),...a,children:[(0,r.jsx)(n,{size:16,"aria-hidden":`true`}),(0,r.jsx)(`span`,{children:e})]}):null}export{i as t};
+//# sourceMappingURL=FieldError-rqA2FPYW.js.map

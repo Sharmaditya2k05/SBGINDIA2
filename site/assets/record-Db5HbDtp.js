@@ -1,0 +1,2 @@
+import{_t as e,xt as t,yt as n}from"./shell--7nxG42z.js";var r=`2016-10-18`,i=`sbg.visitor`,a=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;function o(){let t=e(i);if(t!==null&&a.test(t))return t;let r=crypto.randomUUID();return n(i,r),r}async function s(e){try{return await t(`/legal/acceptances`,{method:`POST`,body:{version:r,cookies:e===`accepted`?`all`:`essential`,visitorId:o(),path:window.location.pathname.slice(0,300)}}),!0}catch{return!1}}export{s as recordAcceptance};
+//# sourceMappingURL=record-Db5HbDtp.js.map

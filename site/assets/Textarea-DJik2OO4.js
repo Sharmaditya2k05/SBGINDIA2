@@ -1,0 +1,2 @@
+import{P as e}from"./vendor-DFtipmzF.js";import{F as t}from"./shell--7nxG42z.js";var n=e();function r({invalid:e,className:r,...i}){return(0,n.jsx)(`textarea`,{className:t(`field`,r),"aria-invalid":e||void 0,...i})}export{r as t};
+//# sourceMappingURL=Textarea-DJik2OO4.js.map

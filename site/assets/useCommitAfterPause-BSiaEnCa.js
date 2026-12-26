@@ -1,0 +1,2 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{F as t}from"./vendor-DFtipmzF.js";var n=e(t(),1);function r(e,t,r,i=350){let a=(0,n.useEffectEvent)(e=>{e!==t&&r(e)});(0,n.useEffect)(()=>{let t=window.setTimeout(()=>{a(e.trim())},i);return()=>{window.clearTimeout(t)}},[e,i])}export{r as t};
+//# sourceMappingURL=useCommitAfterPause-BSiaEnCa.js.map

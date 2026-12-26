@@ -1,0 +1,2 @@
+import{P as e,m as t,o as n}from"./vendor-DFtipmzF.js";var r=e();function i(){let{search:e,hash:i}=t();return(0,r.jsx)(n,{to:`/where-to-use${e}${i}`,replace:!0})}export{i as Component};
+//# sourceMappingURL=monuments-moved-BHde1X22.js.map

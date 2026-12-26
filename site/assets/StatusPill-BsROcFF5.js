@@ -1,0 +1,2 @@
+import{P as e}from"./vendor-DFtipmzF.js";import{F as t}from"./shell--7nxG42z.js";var n=e();function r({tone:e=`neutral`,children:r,className:i}){return(0,n.jsx)(`span`,{className:t(`status-pill`,i),"data-tone":e,children:r})}export{r as t};
+//# sourceMappingURL=StatusPill-BsROcFF5.js.map
