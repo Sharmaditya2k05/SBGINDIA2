@@ -191,7 +191,7 @@ export default function Upload() {
   const [mode, setMode] = useState<'auto' | 'manual'>('auto');
   const [status, setStatus] = useState<'idle' | 'working' | 'ready' | 'failed'>('idle');
   const [found, setFound] = useState<Item[]>([]);
-  const [busy, setBusy] = useState('');
+  const [more, setMore] = useState(-1); // share of the 3D model downloaded while a quick result is on show; -1 when there is nothing to wait for
   const [active, setActive] = useState(1);
   const [picks, setPicks] = useState<Record<number, string>>({});
   const [scale, setScale] = useState(1);
@@ -221,7 +221,7 @@ export default function Upload() {
   const open = async (src: string) => {
     const id = ++job.current;
     scene.current = null;
-    setPhoto(src); setMode('auto'); setStatus('working'); setBusy('Looking at your photo…'); setFound([]); setPicks({}); setPts(START); setStep(2); setAfter(true);
+    setPhoto(src); setMode('auto'); setStatus('working'); setMore(-1); setFound([]); setPicks({}); setPts(START); setStep(2); setAfter(true);
     try {
       const img = await loadImage(src);
       const f = Math.min(1, 1280 / img.naturalWidth, 1500 / img.naturalHeight);
@@ -232,11 +232,31 @@ export default function Upload() {
       const c = view.current;
       if (c) { c.width = base.width; c.height = base.height; c.getContext('2d')!.drawImage(base, 0, 0); }
       const { detect } = await import('../seg');
-      const seg = await detect(base, (st) => { if (id === job.current) setBusy(st === 'depth' ? 'Working out the shape of the room…' : 'Finding the floor and walls…'); });
-      if (id !== job.current) return;
-      if (!seg.items.length) throw new Error('nothing-found');
-      scene.current = buildScene(base, seg);
-      setFound(seg.items); setActive(seg.items[0].id); setPicks({ [seg.items[0].id]: slug }); setStatus('ready');
+      let first: Item[] = [];
+      const show = (seg: Surfaces) => {
+        if (id !== job.current || !seg.items.length) return false;
+        const before = first;
+        scene.current = buildScene(base, seg);
+        first = seg.items;
+        setFound(seg.items);
+        if (!before.length) { setActive(seg.items[0].id); setPicks({ [seg.items[0].id]: slug }); }
+        else {
+          // carry the visitor's choices over from the quick result: a stone on "Wall" goes on every wall now found
+          const kindOf = (k: number) => before.find((x) => x.id === k)?.kind;
+          setPicks((p) => { const n: Record<number, string> = {}; for (const it of seg.items) for (const k of Object.keys(p)) if (kindOf(+k) === it.kind) n[it.id] = p[+k]; return n; });
+          setActive((a) => (seg.items.find((x) => x.kind === kindOf(a)) ?? seg.items[0]).id);
+        }
+        setStatus('ready');
+        return true;
+      };
+      try {
+        const seg = await detect(base, { rough: (r) => { if (show(r)) setMore(0); }, progress: (v) => { if (id === job.current) setMore(v); } });
+        if (!show(seg) && !first.length && id === job.current) throw new Error('nothing-found');
+      } catch (e) {
+        if (!first.length) throw e;          // nothing on screen yet: fall through to marking by hand
+        console.warn('3D detection failed, keeping the quick result', e);
+      }
+      if (id === job.current) setMore(-1);
     } catch (e) {
       if (id !== job.current) return;
       console.warn('Surface detection failed', e);
@@ -311,8 +331,9 @@ export default function Upload() {
             ) : auto ? (
               <div className="up__photo up__photo--auto">
                 <canvas ref={view} onClick={tap} role="img" aria-label={status === 'ready' ? `Your room with ${s.name} on the ${name(active).toLowerCase()}` : 'Your room'} />
-                {status === 'working' && <div className="up__busy" role="status"><Loader2 size={28} className="spin" aria-hidden="true" /><b>{busy}</b><span>This runs on your device. The first time downloads about 55 MB, so it takes longer.</span></div>}
+                {status === 'working' && <div className="up__busy" role="status"><Loader2 size={28} className="spin" aria-hidden="true" /><b>Finding the floor, walls and stairs…</b><span>This runs on your device. Your photo is not uploaded.</span></div>}
                 {status === 'ready' && found.length > 1 && <span className="up__tip">Tap a surface in the photo to change it.</span>}
+                {status === 'ready' && more >= 0 && <span className="up__more" role="status"><Loader2 size={15} className="spin" aria-hidden="true" />{more < 1 ? `Quick preview. Loading the 3D view… ${Math.round(more * 100)}%` : 'Working out the shape of the room…'}</span>}
               </div>
             ) : (
               <div className="up__photo" ref={box} onPointerMove={move} onPointerUp={() => (drag.current = -1)} onPointerLeave={() => (drag.current = -1)}>

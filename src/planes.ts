@@ -326,3 +326,25 @@ export function analyse(Z: Float32Array, w: number, h: number, lab: Uint8Array, 
   for (let i = 0; i < N; i++) map[i] = renum[map[i]];
   return { w, h, f, map, plane, planes, items: keep.map((it, i) => ({ ...it, id: i + 1 })) };
 }
+
+/** A first guess from the labels alone, for the seconds before the depth model has loaded: one floor seen from standing
+    height, and the wall, stairs and counter laid facing the camera. analyse() replaces it once the room's shape is known. */
+export function rough(lab: ArrayLike<number>, w: number, h: number): Surfaces {
+  const N = w * h, f = 0.85 * Math.max(w, h);
+  const sets: [Kind, string, Set<number>, number][] = [['floor', 'Floor', FLOORISH, 0.03], ['wall', 'Wall', WALLISH, 0.04], ['stairs', 'Stairs', STAIRS, 0.02], ['counter', 'Countertop', new Set([46, 71]), 0.015]];
+  const map = new Uint8Array(N), plane = new Uint8Array(N), planes: Plane[] = [], items: Item[] = [];
+  for (const [kind, label, set, min] of sets) {
+    let n = 0, top = h;
+    for (let i = 0; i < N; i++) if (set.has(lab[i])) n++;
+    if (n < min * N) continue;
+    const id = items.length + 1;
+    for (let i = 0; i < N; i++) if (set.has(lab[i])) { map[i] = id; plane[i] = planes.length; }
+    if (kind === 'floor') {
+      for (let y = 0; y < h && top === h; y++) { let c = 0; for (let x = 0; x < w; x++) if (map[y * w + x] === id) c++; if (c > w * 0.03) top = y; }
+      const nn = unit([0, 1, -(top - 0.16 * h - h / 2) / f]); // the floor runs out to a horizon a little above its far edge
+      planes.push({ n: nn, d: 1.4, e1: [1, 0, 0], e2: cross(nn, [1, 0, 0]), o1: 0, o2: 0 });
+    } else planes.push({ n: [0, 0, 1], d: kind === 'wall' ? 4 : 3, e1: [1, 0, 0], e2: [0, 1, 0], o1: 0, o2: 0 });
+    items.push({ id, kind, label, main: planes.length - 1 });
+  }
+  return { w, h, f, map, plane, planes, items };
+}
