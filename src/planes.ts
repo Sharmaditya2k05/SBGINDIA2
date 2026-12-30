@@ -250,7 +250,8 @@ export function analyse(Z: Float32Array, w: number, h: number, lab: Uint8Array, 
   for (let i = 0; i < N; i++) {
     if (map[i] || pid[i] < 0) continue;
     const o = owner[pid[i]];
-    if (o > 0 && VAGUE.has(lab[i]) && col[o - 1][3] && like(o, i, 0.045, 0.55, 1.6)) { map[i] = o; plane[i] = pidx[pid[i]]; }
+    // (on the floor any label qualifies: the label for a chair or stool covers the bare floor between its legs)
+    if (o > 0 && (o === floorId ? lab[i] !== 29 && lab[i] !== 13 : VAGUE.has(lab[i])) && col[o - 1][3] && like(o, i, 0.045, 0.55, 1.6)) { map[i] = o; plane[i] = pidx[pid[i]]; }
   }
 
   // Depth is smeared where a sofa or a plant stands in front of a surface, which leaves a bare band around it.
