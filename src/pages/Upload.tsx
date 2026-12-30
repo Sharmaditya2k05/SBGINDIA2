@@ -47,6 +47,34 @@ function loadTex(src: string) {
     t = new Promise<Tex>((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
+        // Even out the slab photo's own lighting (one side brighter than the other). Left in, it repeats on every tile as a
+        // stripe. The broad light and dark is measured on a small copy, blurred with wrap-around, and taken out of the photo.
+        const M = 64, sm = document.createElement('canvas'), flat = document.createElement('canvas');
+        sm.width = sm.height = M; flat.width = flat.height = 512;
+        const sg = sm.getContext('2d', { willReadFrequently: true })!, fg = flat.getContext('2d', { willReadFrequently: true })!;
+        sg.imageSmoothingQuality = fg.imageSmoothingQuality = 'high';
+        sg.drawImage(img, 0, 0, M, M);
+        const lowI = sg.getImageData(0, 0, M, M), ld = lowI.data;
+        let a = new Float32Array(M * M * 3), b = new Float32Array(M * M * 3);
+        for (let i = 0; i < M * M; i++) for (let k = 0; k < 3; k++) a[i * 3 + k] = ld[i * 4 + k];
+        for (let pass = 0; pass < 6; pass++) {          // three box blurs each way, 11 wide, is close to a smooth bell curve
+          const dx = pass % 2 ? M : 1;
+          for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) for (let k = 0; k < 3; k++) {
+            let acc = 0;
+            for (let d = -5; d <= 5; d++) { const xx = dx === 1 ? (x + d + M) % M : x, yy = dx === 1 ? y : (y + d + M) % M; acc += a[(yy * M + xx) * 3 + k]; }
+            b[(y * M + x) * 3 + k] = acc / 11;
+          }
+          [a, b] = [b, a];
+        }
+        const mean = [0, 0, 0];
+        for (let i = 0; i < M * M; i++) for (let k = 0; k < 3; k++) { mean[k] += a[i * 3 + k] / (M * M); ld[i * 4 + k] = a[i * 3 + k]; }
+        sg.putImageData(lowI, 0, 0);
+        fg.drawImage(sm, 0, 0, 512, 512);
+        const low = fg.getImageData(0, 0, 512, 512).data;
+        fg.drawImage(img, 0, 0, 512, 512);
+        const full = fg.getImageData(0, 0, 512, 512), fd = full.data;
+        for (let i = 0; i < fd.length; i += 4) for (let k = 0; k < 3; k++) fd[i + k] = fd[i + k] + mean[k] - low[i + k];
+        fg.putImageData(full, 0, 0);
         const out: Tex = [];
         for (let l = 0; l < LEVELS; l++) {
           const size = 512 >> l;
@@ -54,7 +82,7 @@ function loadTex(src: string) {
           c.width = c.height = size;
           const g = c.getContext('2d', { willReadFrequently: true })!;
           g.imageSmoothingQuality = 'high';
-          g.drawImage(img, 0, 0, size, size);
+          g.drawImage(flat, 0, 0, size, size);
           out.push({ size, data: g.getImageData(0, 0, size, size).data });
         }
         resolve(out);
@@ -161,9 +189,12 @@ function paint(sc: Scene, picks: Record<number, Tex>, size: number) {
         // how much of the surface one pixel covers: more when it is far away or seen at a shallow angle
         const cos = den / Math.sqrt(rx * rx + ry * ry + 1), one = (t / F) * K;
         const wide = one / (cos < 0.08 ? 0.08 : cos);
-        let f = (one / Math.sqrt(cos < 0.05 ? 0.05 : cos)) * GRAIN * 0.5, l = 0;
-        while (f > 1 && l < LEVELS - 1) { f *= 0.5; l++; }
+        // The stone is read from two neighbouring sharpness levels and mixed, so detail fades evenly with distance.
+        // Jumping from one level to the next shows as bands across a floor.
+        const f = (one / Math.pow(cos < 0.06 ? 0.06 : cos, 0.8)) * GRAIN * 0.7;
+        const lf = f <= 1 ? 0 : Math.min(LEVELS - 1.001, Math.log2(f)), l = lf | 0, mix = lf - l;
         const lv = tex[l], ts = lv.size, td = lv.data, shift = 512 / ts, mask = ts - 1;
+        const lv2 = tex[l + 1], ts2 = lv2.size, td2 = lv2.data, shift2 = 512 / ts2, mask2 = ts2 - 1;
         let u = U * GRAIN, v = V * GRAIN, joint = 0;
         if (tiled) {
           const ti = Math.floor(U / 512), tj = Math.floor(V / 512), lu = U - ti * 512, lw = V - tj * 512;
@@ -171,15 +202,16 @@ function paint(sc: Scene, picks: Record<number, Tex>, size: number) {
           u = (hash & 1 ? 511 - lu : lu) * GRAIN + (hash >>> 4 & 511);
           v = lw * GRAIN + (hash >>> 13 & 511);
           const jw = wide > 2.5 ? wide : 2.5;
-          if (lu < jw || lw < jw) joint = (wide > 2.5 ? 2.5 / wide : 1) * 0.45;
+          if (lu < jw || lw < jw) joint = (wide > 2.5 ? 2.5 / wide : 1) * 0.6;
         }
         const s = ((((v / shift) | 0) & mask) * ts + (((u / shift) | 0) & mask)) * 4, q = i * 4;
+        const s2 = ((((v / shift2) | 0) & mask2) * ts2 + (((u / shift2) | 0) & mask2)) * 4, k1 = 1 - mix;
         let sh = lum[i] / ref;
         sh = (1 + ((sh < 0.35 ? 0.35 : sh > 1.3 ? 1.3 : sh) - 1) * 0.9) * (1 - joint);
         const m = (al / 255) * 0.97;
-        o[q] += (td[s] * sh - o[q]) * m;
-        o[q + 1] += (td[s + 1] * sh - o[q + 1]) * m;
-        o[q + 2] += (td[s + 2] * sh - o[q + 2]) * m;
+        o[q] += ((td[s] * k1 + td2[s2] * mix) * sh - o[q]) * m;
+        o[q + 1] += ((td[s + 1] * k1 + td2[s2 + 1] * mix) * sh - o[q + 1]) * m;
+        o[q + 2] += ((td[s + 2] * k1 + td2[s2 + 2] * mix) * sh - o[q + 2]) * m;
       }
     }
   }

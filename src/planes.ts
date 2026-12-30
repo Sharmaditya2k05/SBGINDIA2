@@ -18,6 +18,7 @@ const FLOORISH = new Set([4, 7, 12, 14, 53, 55, 92, 95]);
 const NOT_FLOOR = new Set([3, 5, 9, 10, 13, 15, 18, 19, 20, 21, 22, 23, 27, 28, 29, 31, 37, 40, 42, 48, 58, 61, 65, 66, 67, 68, 70, 82, 93, 98, 99, 109, 110, 111, 113, 116, 120, 121, 126, 127, 128, 129, 132, 136]);
 const WALLISH = new Set([1, 2, 43]);
 const STAIRS = new Set([54, 60, 122]);
+const VAGUE = new Set([0, 3, 5, 10, 17, 18, 35, 67, 69, 73]); // sky, tree, plant and the like: labels that spill over whatever is behind them
 const COUNTER = new Set([46, 71, 74]);
 const COUNTER_OK = new Set([46, 71, 74, 11, 16, 36]);
 
@@ -238,6 +239,20 @@ export function analyse(Z: Float32Array, w: number, h: number, lab: Uint8Array, 
     }
   }
 
+  // The labels come in coarse blobs: wall behind a tree is called "tree", a bright floor corner "sky". Where the depth says a
+  // pixel lies on a found surface and its colour matches that surface, believe those two over the label.
+  const col = items.map(() => [0, 0, 0, 0]);
+  for (let i = 0; i < N; i++) if (map[i]) { const c = col[map[i] - 1]; c[0] += rgb[i * 4]; c[1] += rgb[i * 4 + 1]; c[2] += rgb[i * 4 + 2]; c[3]++; }
+  const like = (id: number, i: number, tint: number, lo: number, hi: number) => {
+    const c = col[id - 1], s = c[0] + c[1] + c[2] + 1, r = rgb[i * 4], gg = rgb[i * 4 + 1], b = rgb[i * 4 + 2], t = r + gg + b + 1, bright = (t * c[3]) / s;
+    return bright > lo && bright < hi && Math.hypot(r / t - c[0] / s, gg / t - c[1] / s, b / t - c[2] / s) < tint;
+  };
+  for (let i = 0; i < N; i++) {
+    if (map[i] || pid[i] < 0) continue;
+    const o = owner[pid[i]];
+    if (o > 0 && VAGUE.has(lab[i]) && col[o - 1][3] && like(o, i, 0.045, 0.55, 1.6)) { map[i] = o; plane[i] = pidx[pid[i]]; }
+  }
+
   // Depth is smeared where a sofa or a plant stands in front of a surface, which leaves a bare band around it.
   // Let the floor and walls creep a few pixels into neighbours the labels agree are floor or wall.
   for (let pass = 0; pass < 8; pass++) {
@@ -246,10 +261,11 @@ export function analyse(Z: Float32Array, w: number, h: number, lab: Uint8Array, 
       const i = y * w + x;
       if (map[i]) continue;
       const fl = FLOORISH.has(lab[i]), wl = WALLISH.has(lab[i]);
-      if (!fl && !wl) continue;
       for (const j of [i - 1, i + 1, i - w, i + w]) {
         const v = map[j];
-        if (v && (v === floorId ? fl : wl && items[v - 1].kind === 'wall') && faces(planes[plane[j]].n, i, 0.35)) { grown.push(i, v, plane[j]); break; } // not onto a surface that plainly faces another way, like a counter top under a wall
+        if (!v || items[v - 1].kind === 'stairs' || items[v - 1].kind === 'counter') continue;
+        // by label for up to 8 pixels, or by matching colour for the last 3 pixels up to an object's real edge
+        if (((v === floorId ? fl : wl) && faces(planes[plane[j]].n, i, 0.35)) || (pass < 2 && like(v, i, 0.02, 0.85, 1.2))) { grown.push(i, v, plane[j]); break; } // not onto a surface that plainly faces another way, like a counter top under a wall
       }
     }
     if (!grown.length) break;
