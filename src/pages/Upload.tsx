@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Camera, Check, ImagePlus, Loader2, PencilRuler, Sparkles, Sun, Wand2, X } from 'lucide-react';
 import { stones } from '../data';
 import { PageHero, Swatch } from '../components/ui';
-import type { Surfaces } from '../seg';
+import type { Item, Surfaces } from '../seg';
 
 type Pt = { x: number; y: number };
 const START: Pt[] = [{ x: 22, y: 52 }, { x: 78, y: 52 }, { x: 90, y: 70 }, { x: 10, y: 70 }]; // TL, TR, BR, BL in %
@@ -32,12 +32,13 @@ function matrix3d(dst: Pt[]) {
   return `matrix3d(${[t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',')})`;
 }
 
-/* ---------- automatic mode: the stone is painted onto the surfaces the model finds ---------- */
-const KINDS = [{ k: 1, label: 'Floor' }, { k: 2, label: 'Wall' }, { k: 3, label: 'Stairs' }, { k: 4, label: 'Countertop' }];
+/* ---------- automatic mode: the stone is painted onto the surfaces the models find ---------- */
 const LEVELS = 9;
-const GRAIN = 2; // the slab photos are close-ups, so the grain is drawn at half their size (whole number keeps the repeat seamless)
+const GRAIN = 2;   // the slab photos are close-ups, so the grain is drawn at half their size (whole number keeps the repeat seamless)
+const TILE = 0.6;  // metres along one side of a tile at the middle "Pattern size"
 type Tex = { size: number; data: Uint8ClampedArray }[];
-type Scene = { w: number; h: number; photo: ImageData; lum: Uint8Array; seg: Surfaces; alpha: Record<number, Uint8Array>; ref: Record<number, number>; top: number };
+/** alpha, ref and lo are indexed by surface id. lo holds, at the surfaces' own resolution, which plane each pixel of that surface lies on. */
+type Scene = { w: number; h: number; photo: ImageData; lum: Uint8Array; seg: Surfaces; alpha: Uint8Array[]; ref: number[]; lo: Uint8Array[] };
 
 const texCache = new Map<string, Promise<Tex>>();
 function loadTex(src: string) {
@@ -52,6 +53,7 @@ function loadTex(src: string) {
           const c = document.createElement('canvas');
           c.width = c.height = size;
           const g = c.getContext('2d', { willReadFrequently: true })!;
+          g.imageSmoothingQuality = 'high';
           g.drawImage(img, 0, 0, size, size);
           out.push({ size, data: g.getImageData(0, 0, size, size).data });
         }
@@ -74,7 +76,7 @@ function loadImage(src: string) {
   });
 }
 
-/** Prepares everything that does not depend on the chosen stone: soft masks, the room's light, the floor's far edge. */
+/** Prepares everything that does not depend on the chosen stone: soft masks and the room's light. */
 function buildScene(base: HTMLCanvasElement, seg: Surfaces): Scene {
   const w = base.width, h = base.height;
   const photo = base.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, h);
@@ -93,12 +95,11 @@ function buildScene(base: HTMLCanvasElement, seg: Surfaces): Scene {
   const lum = new Uint8Array(w * h);
   for (let i = 0; i < lum.length; i++) lum[i] = (soft[i * 4] * 77 + soft[i * 4 + 1] * 150 + soft[i * 4 + 2] * 29) >> 8;
 
-  const alpha: Record<number, Uint8Array> = {};
-  const ref: Record<number, number> = {};
-  let top = 0;
+  const alpha: Uint8Array[] = [], ref: number[] = [], lo: Uint8Array[] = [];
   tmp.width = seg.w; tmp.height = seg.h;
   const tg = tmp.getContext('2d')!;
-  for (const k of seg.found) {
+  for (const it of seg.items) {
+    const k = it.id;
     const m = tg.createImageData(seg.w, seg.h);
     for (let i = 0; i < seg.map.length; i++) if (seg.map[i] === k) m.data[i * 4 + 3] = 255;
     tg.putImageData(m, 0, 0);
@@ -113,56 +114,72 @@ function buildScene(base: HTMLCanvasElement, seg: Surfaces): Scene {
     let acc = 0, v = 0;
     while (v < 255 && (acc += hist[v]) < n * 0.6) v++;
     ref[k] = Math.max(40, v);
-    if (k === 1) {
-      for (let y = 0; y < h && !top; y++) { let c = 0; for (let x = 0; x < w; x += 4) if (a[y * w + x] > 128) c++; if (c * 4 > w * 0.03) top = y; }
+
+    // the soft edge reaches a little past the surface, so spread each pixel's plane outwards to cover it
+    let cur = new Uint8Array(seg.map.length).fill(255);
+    for (let i = 0; i < cur.length; i++) if (seg.map[i] === k) cur[i] = seg.plane[i];
+    for (let pass = 0; pass < 3; pass++) {
+      const nx = cur.slice();
+      for (let y = 1; y < seg.h - 1; y++) for (let x = 1; x < seg.w - 1; x++) {
+        const i = y * seg.w + x;
+        if (cur[i] !== 255) continue;
+        const v2 = Math.min(cur[i - 1], cur[i + 1], cur[i - seg.w], cur[i + seg.w]);
+        if (v2 !== 255) nx[i] = v2;
+      }
+      cur = nx;
     }
+    for (let i = 0; i < cur.length; i++) if (cur[i] === 255) cur[i] = it.main;
+    lo[k] = cur;
   }
-  return { w, h, photo, lum, seg, alpha, ref, top };
+  return { w, h, photo, lum, seg, alpha, ref, lo };
 }
 
 function paint(sc: Scene, picks: Record<number, Tex>, size: number) {
-  const { w, h, lum } = sc;
+  const { w, h, lum, seg } = sc;
   const out = new ImageData(new Uint8ClampedArray(sc.photo.data), w, h);
   const o = out.data;
-  const S = 512 / (0.17 * w * size);           // texels per pixel along the bottom edge: one slab photo spans about a sixth of the width
-  const horizon = sc.top - 0.16 * h, depth = h - horizon, focal = 0.9 * Math.max(w, h), cx = w / 2;
-  const level = (f: number) => Math.min(LEVELS - 1, Math.max(0, Math.ceil(Math.log2(f))));
-  for (const key of Object.keys(picks)) {
-    const k = +key, tex = picks[k], a = sc.alpha[k], ref = sc.ref[k];
-    if (!a) continue;
-    const tiled = k === 1 || k === 2;            // floors and walls are laid as tiles with a thin joint; stairs and counters are one piece
+  const F = (seg.f * w) / seg.w, cx = w / 2, cy = h / 2;
+  const K = 512 / (TILE * size);                 // texture units per metre: one tile is 512 units
+  const xm = new Int32Array(w);
+  for (let x = 0; x < w; x++) xm[x] = Math.min(seg.w - 1, (x * seg.w / w) | 0);
+  for (const it of seg.items) {
+    const k = it.id, tex = picks[k], a = sc.alpha[k], ref = sc.ref[k], lo = sc.lo[k];
+    if (!tex) continue;
+    const tiled = it.kind === 'floor' || it.kind === 'wall';   // floors and walls are laid as tiles with a thin joint; stairs and counters are one piece
     for (let y = 0; y < h; y++) {
-      // texels per pixel across (su) and down (sv), and the texture row (tv), for this line; the floor recedes towards the horizon
-      let su = S * 0.8, sv = su, tv = y * su;
-      if (k === 1) {
-        const dy = Math.max(1, y - horizon);
-        su = (S * depth) / dy;
-        tv = (focal * S * depth) / dy;
-        sv = tv / dy;
-      }
-      const t = tex[level(Math.max(su, sv) * 0.75 * GRAIN)], ts = t.size, td = t.data, shift = 512 / ts, mask = ts - 1;
-      const tj = Math.floor(tv / 512), lv = tv - tj * 512;
-      const jv = tiled && lv < Math.max(3, sv) ? Math.min(1, 3 / sv) * 0.45 : 0;
-      const ju = Math.max(3, su), jau = Math.min(1, 3 / su) * 0.45, u0 = -cx * su + 512 * 4096;
+      const ry = (y - cy) / F, row = Math.min(seg.h - 1, (y * seg.h / h) | 0) * seg.w;
       for (let x = 0, i = y * w; x < w; x++, i++) {
         const al = a[i];
         if (!al) continue;
-        const U = u0 + x * su;
-        let u = U * GRAIN, v = lv * GRAIN, joint = 0;
+        // where this pixel's line of sight meets the surface, measured in metres along the surface
+        const p = seg.planes[lo[row + xm[x]]], n = p.n, e1 = p.e1, e2 = p.e2, rx = (x - cx) / F;
+        let den = n[0] * rx + n[1] * ry + n[2];
+        if (den < 1e-3) den = 1e-3;
+        const t = p.d / den, px = rx * t, py = ry * t;
+        const U = (px * e1[0] + py * e1[1] + t * e1[2] - p.o1) * K + 512 * 4096;
+        const V = (px * e2[0] + py * e2[1] + t * e2[2] - p.o2) * K + 512 * 4096;
+        // how much of the surface one pixel covers: more when it is far away or seen at a shallow angle
+        const cos = den / Math.sqrt(rx * rx + ry * ry + 1), one = (t / F) * K;
+        const wide = one / (cos < 0.08 ? 0.08 : cos);
+        let f = (one / Math.sqrt(cos < 0.05 ? 0.05 : cos)) * GRAIN * 0.5, l = 0;
+        while (f > 1 && l < LEVELS - 1) { f *= 0.5; l++; }
+        const lv = tex[l], ts = lv.size, td = lv.data, shift = 512 / ts, mask = ts - 1;
+        let u = U * GRAIN, v = V * GRAIN, joint = 0;
         if (tiled) {
-          const ti = Math.floor(U / 512), lu = U - ti * 512;
+          const ti = Math.floor(U / 512), tj = Math.floor(V / 512), lu = U - ti * 512, lw = V - tj * 512;
           const hash = (Math.imul(ti, 73856093) ^ Math.imul(tj, 19349663)) >>> 0;   // each tile shows a different part of the slab
           u = (hash & 1 ? 511 - lu : lu) * GRAIN + (hash >>> 4 & 511);
-          v = lv * GRAIN + (hash >>> 13 & 511);
-          joint = lu < ju ? (jau > jv ? jau : jv) : jv;
+          v = lw * GRAIN + (hash >>> 13 & 511);
+          const jw = wide > 2.5 ? wide : 2.5;
+          if (lu < jw || lw < jw) joint = (wide > 2.5 ? 2.5 / wide : 1) * 0.45;
         }
-        const p = ((((v / shift) | 0) & mask) * ts + (((u / shift) | 0) & mask)) * 4, q = i * 4;
+        const s = ((((v / shift) | 0) & mask) * ts + (((u / shift) | 0) & mask)) * 4, q = i * 4;
         let sh = lum[i] / ref;
         sh = (1 + ((sh < 0.35 ? 0.35 : sh > 1.3 ? 1.3 : sh) - 1) * 0.9) * (1 - joint);
         const m = (al / 255) * 0.97;
-        o[q] += (td[p] * sh - o[q]) * m;
-        o[q + 1] += (td[p + 1] * sh - o[q + 1]) * m;
-        o[q + 2] += (td[p + 2] * sh - o[q + 2]) * m;
+        o[q] += (td[s] * sh - o[q]) * m;
+        o[q + 1] += (td[s + 1] * sh - o[q + 1]) * m;
+        o[q + 2] += (td[s + 2] * sh - o[q + 2]) * m;
       }
     }
   }
@@ -173,7 +190,8 @@ export default function Upload() {
   const [photo, setPhoto] = useState('');
   const [mode, setMode] = useState<'auto' | 'manual'>('auto');
   const [status, setStatus] = useState<'idle' | 'working' | 'ready' | 'failed'>('idle');
-  const [found, setFound] = useState<number[]>([]);
+  const [found, setFound] = useState<Item[]>([]);
+  const [busy, setBusy] = useState('');
   const [active, setActive] = useState(1);
   const [picks, setPicks] = useState<Record<number, string>>({});
   const [scale, setScale] = useState(1);
@@ -203,7 +221,7 @@ export default function Upload() {
   const open = async (src: string) => {
     const id = ++job.current;
     scene.current = null;
-    setPhoto(src); setMode('auto'); setStatus('working'); setFound([]); setPicks({}); setPts(START); setStep(2); setAfter(true);
+    setPhoto(src); setMode('auto'); setStatus('working'); setBusy('Looking at your photo…'); setFound([]); setPicks({}); setPts(START); setStep(2); setAfter(true);
     try {
       const img = await loadImage(src);
       const f = Math.min(1, 1280 / img.naturalWidth, 1500 / img.naturalHeight);
@@ -214,13 +232,14 @@ export default function Upload() {
       const c = view.current;
       if (c) { c.width = base.width; c.height = base.height; c.getContext('2d')!.drawImage(base, 0, 0); }
       const { detect } = await import('../seg');
-      const seg = await detect(base);
+      const seg = await detect(base, (st) => { if (id === job.current) setBusy(st === 'depth' ? 'Working out the shape of the room…' : 'Finding the floor and walls…'); });
       if (id !== job.current) return;
-      if (!seg.found.length) throw new Error('nothing-found');
+      if (!seg.items.length) throw new Error('nothing-found');
       scene.current = buildScene(base, seg);
-      setFound(seg.found); setActive(seg.found[0]); setPicks({ [seg.found[0]]: slug }); setStatus('ready');
-    } catch {
+      setFound(seg.items); setActive(seg.items[0].id); setPicks({ [seg.items[0].id]: slug }); setStatus('ready');
+    } catch (e) {
       if (id !== job.current) return;
+      console.warn('Surface detection failed', e);
       setStatus('failed'); setMode('manual');
     }
   };
@@ -249,7 +268,7 @@ export default function Upload() {
     const x = Math.min(sc.seg.w - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * sc.seg.w)));
     const y = Math.min(sc.seg.h - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * sc.seg.h)));
     const k = sc.seg.map[y * sc.seg.w + x];
-    if (k && found.includes(k)) { setActive(k); setAfter(true); }
+    if (k) { setActive(k); setAfter(true); }
   };
   const pick = (x: string) => {
     setSlug(x); setAfter(true);
@@ -266,11 +285,11 @@ export default function Upload() {
   const px = pts.map((p) => ({ x: (p.x / 100) * size.w, y: (p.y / 100) * size.h }));
   const quad = size.w ? matrix3d([px[0], px[1], px[3], px[2]]) : '';
   const stage = !photo ? 1 : auto ? (status === 'working' ? 2 : 3) : step;
-  const name = (k: number) => KINDS.find((x) => x.k === k)?.label ?? '';
+  const name = (k: number) => found.find((x) => x.id === k)?.label ?? '';
 
   return (
     <>
-      <PageHero title="Try it in your own home." sub="Upload a photo of your space. We find the floor, walls and stairs for you and lay our granite on them. Your photo stays on your device." img="/img/hero-visualizer.webp" />
+      <PageHero title="Try it in your own home." sub="Upload a photo of your space. We find the floor, every wall and the stairs for you and lay our granite on them. Your photo stays on your device." img="/img/hero-visualizer.webp" />
       <section className="wrap sec sec--tight">
         <ol className="stepper card">
           {['Upload photo', auto ? 'We find the surfaces' : 'Mark the area', 'Pick a stone'].map((t, i) => (
@@ -292,7 +311,7 @@ export default function Upload() {
             ) : auto ? (
               <div className="up__photo up__photo--auto">
                 <canvas ref={view} onClick={tap} role="img" aria-label={status === 'ready' ? `Your room with ${s.name} on the ${name(active).toLowerCase()}` : 'Your room'} />
-                {status === 'working' && <div className="up__busy" role="status"><Loader2 size={28} className="spin" aria-hidden="true" /><b>Finding the floor, walls and stairs…</b><span>This runs on your device. The first time takes a little longer.</span></div>}
+                {status === 'working' && <div className="up__busy" role="status"><Loader2 size={28} className="spin" aria-hidden="true" /><b>{busy}</b><span>This runs on your device. The first time downloads about 55 MB, so it takes longer.</span></div>}
                 {status === 'ready' && found.length > 1 && <span className="up__tip">Tap a surface in the photo to change it.</span>}
               </div>
             ) : (
@@ -330,7 +349,7 @@ export default function Upload() {
                   {auto && (
                     <div className="up__kinds" role="group" aria-label="Surface">
                       <span className="label">Surface</span>
-                      {found.map((k) => (
+                      {found.map(({ id: k }) => (
                         <button key={k} type="button" className={`up__chip${k === active ? ' is-on' : ''}`} aria-pressed={k === active} onClick={() => setActive(k)}>
                           {picks[k] && <img src={(stones.find((x) => x.slug === picks[k]) ?? stones[0]).macro.src} alt="" />}{name(k)}
                         </button>
@@ -366,7 +385,7 @@ export default function Upload() {
             <ul>
               <li><Sun size={22} /><span><b>Take the photo in daylight.</b>Natural light gives a more realistic look.</span></li>
               <li><Camera size={22} /><span><b>Stand straight in front.</b>Keep the camera level and the full area in frame.</span></li>
-              <li><Sparkles size={22} /><span><b>Countertops need a hand.</b>If a surface is not picked up, use “Mark an area by hand”.</span></li>
+              <li><Sparkles size={22} /><span><b>Missed a surface?</b>If something is not picked up, use “Mark an area by hand”.</span></li>
             </ul>
             <p className="mute sm">The preview is a guide only. Real slabs vary in colour and pattern.</p>
           </aside>

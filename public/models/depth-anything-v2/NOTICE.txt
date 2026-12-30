@@ -1,0 +1,8 @@
+Depth Anything V2, metric indoor, Small (ViT-S)
+Source: https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf
+Authors: Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, Hengshuang Zhao
+Licence: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Only the Small model carries this licence.
+
+Changes made: converted to ONNX and the MatMul weights stored as 8-bit to reduce the download size.
+
+It runs on ONNX Runtime Web (Microsoft, MIT licence).
